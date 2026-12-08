@@ -1,0 +1,3 @@
+#!/bin/bash
+# Python of the nRF Connect SDK toolchain (pyserial, west); also the "deploy" launch interpreter: eval/host/deploy/ncs_python.sh script.py ...
+exec "$(dirname "$0")/ncs_env.sh" python3 "$@"

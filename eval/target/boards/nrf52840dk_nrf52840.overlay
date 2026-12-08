@@ -1,0 +1,5 @@
+/* DC/DC regulator of REG1 instead of the LDO: about half the CPU
+ * current (default, set explicitly; applied at boot). */
+&reg1 {
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};

@@ -1,0 +1,70 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "viscum-build",
+      "detail": "Viscum library (viscum)",
+      "type": "shell",
+      "command": "cmake -S viscum -B build/viscum -DCMAKE_BUILD_TYPE=Debug && cmake --build build/viscum",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "prepare-build",
+      "detail": "Viscum library, then the host application (eval/host/prepare), for the cached energy environment",
+      "type": "shell",
+      "command": "cmake -S eval/host/prepare -B build/prepare -DCMAKE_BUILD_TYPE=Debug && cmake --build build/prepare",
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "viscum-build",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "downstream-build",
+      "detail": "Task simulation (eval/host/downstream), with the model exported by prepare",
+      "type": "shell",
+      "command": "cmake -S eval/host/downstream -B build/downstream -DCMAKE_BUILD_TYPE=Debug && cmake --build build/downstream",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "demo-build",
+      "detail": "Viscum library, then the minimal demo (demo)",
+      "type": "shell",
+      "command": "cmake -S demo -B build/demo -DCMAKE_BUILD_TYPE=Debug && cmake --build build/demo",
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "viscum-build",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "target-build",
+      "detail": "Device application (eval/target), with the model exported by prepare",
+      "type": "shell",
+      "command": "${workspaceFolder}/eval/host/deploy/ncs_env.sh",
+      "args": ["west", "build", "-p", "auto", "-b", "nrf52840dk/nrf52840", "eval/target", "-d", "build/target"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "gnuplot-prepare",
+      "type": "shell",
+      "command": "gnuplot",
+      "args": ["-p", "eval/host/prepare/plots/plot_regimes.gp", "eval/host/prepare/plots/plot_reconstruction.gp",
+               "eval/host/prepare/plots/plot_snapshots.gp", "eval/host/prepare/plots/plot_skill.gp"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "gnuplot-downstream",
+      "type": "shell",
+      "command": "gnuplot",
+      "args": ["-p", "eval/host/downstream/plots/plot_ckpt.gp", "eval/host/downstream/plots/plot_tx.gp", "eval/host/downstream/plots/plot_utility.gp"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

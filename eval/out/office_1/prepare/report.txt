@@ -1,0 +1,17 @@
+environment office_1, 10 runs
+
+methods
+ method       | static (B) |  RAM (B) |       time (us) | parameters
+ model        |       6792 |     2752 |     2.76 ± 0.00 | 15 regimes, 206 n-grams (order 3), 16 samples
+ persistence  |        816 |        4 |     0.84 ± 0.00 | -
+ ar           |       1252 |       36 |     0.87 ± 0.00 | order 9 (BIC), mean 242.39 (per 0.01 s)
+ ewma         |        820 |        4 |     0.83 ± 0.00 | tau 0.05 s, alpha 0.181 (per 0.01 s)
+ mlp          |      13212 |      672 |    15.29 ± 0.01 | 34-32-32-34 tanh, 3298 weights, window 32 x 0.07 s
+
+evaluation
+ method       |       cover % |       sharp % |                 PL |    PL skill % ||                 VS |    VS skill % 
+ model        |   4.70 ± 0.26 |    13.8 ± 0.1 | 0.005888 ± 2.4e-05 |     4.6 ± 0.4 || 0.002251 ± 4.2e-06 |    17.5 ± 0.2 
+ persistence  |   4.20 ± 0.00 |    10.2 ± 0.0 |       0.006174 ± 0 |     0.0 ± 0.0 ||       0.002728 ± 0 |     0.0 ± 0.0 
+ ar           |   4.13 ± 0.00 |    10.1 ± 0.0 |       0.007331 ± 0 |   -18.7 ± 0.0 ||        0.00239 ± 0 |    12.4 ± 0.0 
+ ewma         |   4.18 ± 0.00 |    10.2 ± 0.0 |       0.006168 ± 0 |     0.1 ± 0.0 ||        0.00272 ± 0 |     0.3 ± 0.0 
+ mlp          |   8.50 ± 0.00 |     7.7 ± 0.0 |       0.005743 ± 0 |     7.0 ± 0.0 ||        0.00315 ± 0 |   -15.5 ± 0.0 

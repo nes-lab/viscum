@@ -1,0 +1,22 @@
+capture: eval/out/jogging_0/deploy/ppk-20261119T161230.csv, 2016768 samples, 10.0 us apart, 20.17 s, 10 runs
+supply: 2.989 V (device SAADC), rest current (last 200 ms): 766.5 uA
+energy of one prediction or decision in a run = supply x mean current while marked x mean time (console of the run);
+mean ± std over the runs. covered: marked time seen by the PPK2 / time of the predictions (DWT): near 100 % if wired right.
+
+ prediction  method    |  samples covered (%) |      current (uA) power (mW) |       time (us) |       energy (uJ)          net (uJ)
+ multi
+          model        |   146234        99.1 |      4150.8 ± 1.5      12.41 |   4760.1 ± 14.6 |    59.058 ± 0.169    48.152 ± 0.136
+          persistence  |     5608        99.2 |      3882.6 ± 1.9      11.61 |     182.4 ± 0.0 |     2.117 ± 0.001     1.699 ± 0.001
+          ar           |    19291        99.0 |      4100.1 ± 1.8      12.26 |     628.4 ± 0.5 |     7.702 ± 0.007     6.262 ± 0.006
+          ewma         |     5632        99.4 |      3850.3 ± 2.8      11.51 |     182.8 ± 0.4 |     2.104 ± 0.005     1.685 ± 0.004
+          mlp          |   178000        99.1 |      3874.2 ± 1.0      11.58 |    5794.3 ± 3.3 |    67.098 ± 0.044    53.823 ± 0.037
+ unit
+          model        |   354739        99.1 |      4178.2 ± 1.2      12.49 |    1924.4 ± 3.4 |    24.033 ± 0.040    19.624 ± 0.032
+          persistence  |      584       103.6 |     4740.6 ± 13.6      14.17 |       3.0 ± 0.0 |     0.043 ± 0.000     0.036 ± 0.000
+          ar           |    13827        98.9 |      4177.4 ± 4.3      12.49 |      75.2 ± 0.1 |     0.939 ± 0.002     0.767 ± 0.001
+          ewma         |      486       104.4 |     4021.1 ± 15.3      12.02 |       2.5 ± 0.0 |     0.030 ± 0.000     0.024 ± 0.000
+          mlp          |   169544        99.1 |      3910.7 ± 1.1      11.69 |     919.8 ± 0.4 |    10.752 ± 0.006     8.645 ± 0.006
+
+ decision              |  samples covered (%) |      current (uA) power (mW) |       time (us) |       energy (uJ)          net (uJ)
+ ckpt                  |   160446        99.1 |      4103.1 ± 1.1      12.26 |    2698.1 ± 3.7 |    33.090 ± 0.050    26.908 ± 0.041
+ tx                    |   154405        99.1 |      4129.5 ± 1.5      12.34 |    2596.6 ± 5.6 |    32.050 ± 0.074    26.101 ± 0.061

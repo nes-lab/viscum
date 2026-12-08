@@ -1,0 +1,9 @@
+.claude
+build
+__pycache__/
+*plots
+*.png
+eval/out/common
+eval/data/export_trace.py
+eval/out/*/paper
+.vscode/c_cpp_properties.cpp

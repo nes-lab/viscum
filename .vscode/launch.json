@@ -1,0 +1,133 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "select",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval/host/select/select_env.py",
+      "python": "/usr/bin/python3",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "tune",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval/host/tune/tune.py",
+      "args": "${input:tuneArgs}",
+      "python": "/usr/bin/python3",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "prepare",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/prepare/main",
+      "args": ["${input:prepareArgs}"],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "preLaunchTask": "prepare-build",
+      "postDebugTask": "gnuplot-prepare"
+    },
+    {
+      "name": "deploy",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval/host/deploy/run.py",
+      "python": "${workspaceFolder}/eval/host/deploy/ncs_python.sh",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "preLaunchTask": "target-build"
+    },
+    {
+      "name": "measure",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval/host/measure/measure.py",
+      "python": "/usr/bin/python3",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "downstream",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/downstream/main",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "preLaunchTask": "downstream-build",
+      "postDebugTask": "gnuplot-downstream"
+    },
+    {
+      "name": "robust",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval/host/robust/robust.py",
+      "args": "${input:robustArgs}",
+      "python": "/usr/bin/python3",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "paper",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/eval/host/paper/paper.py",
+      "args": "${input:paperArgs}",
+      "python": "/usr/bin/python3",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "demo",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/demo/main",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "preLaunchTask": "demo-build"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "prepareArgs",
+      "type": "promptString",
+      "description": "main args (empty: defaults; options: eval/host/prepare/main.c)",
+      "default": ""
+    },
+    {
+      "id": "tuneArgs",
+      "type": "promptString",
+      "description": "tune.py options (--help)",
+      "default": ""
+    },
+    {
+      "id": "robustArgs",
+      "type": "promptString",
+      "description": "robust.py (selected environment): [--sweep sample-rate jitter outage-share] [--jobs N] (empty: every sweep)",
+      "default": ""
+    },
+    {
+      "id": "paperArgs",
+      "type": "promptString",
+      "description": "paper.py: [--env NAME] [regimes reconstruction snapshots skill pareto ckpt tx utility] (empty: all, environment of the last export)",
+      "default": ""
+    }
+  ]
+}

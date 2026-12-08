@@ -1,0 +1,17 @@
+environment stairs_0, 10 runs
+
+methods
+ method       | static (B) |  RAM (B) |       time (us) | parameters
+ model        |       1236 |     2492 |     2.25 ± 0.01 | 6 regimes, 12 n-grams (order 2), 16 samples
+ persistence  |        816 |        4 |     0.84 ± 0.00 | -
+ ar           |       1300 |       40 |     0.88 ± 0.00 | order 10 (BIC), mean 1858.99 (per 0.01 s)
+ ewma         |        820 |        4 |     0.83 ± 0.00 | tau 0.02 s, alpha 0.393 (per 0.01 s)
+ mlp          |      13212 |      672 |    15.11 ± 0.02 | 34-32-32-34 tanh, 3298 weights, window 32 x 0.07 s
+
+evaluation
+ method       |       cover % |       sharp % |                 PL |    PL skill % ||                 VS |    VS skill % 
+ model        |   0.67 ± 0.21 |    14.1 ± 0.1 |   0.002035 ± 8e-06 |    29.1 ± 0.3 || 0.0006251 ± 3.1e-06 |    21.0 ± 0.4 
+ persistence  |  14.79 ± 0.00 |     2.7 ± 0.0 |       0.002869 ± 0 |     0.0 ± 0.0 ||      0.0007909 ± 0 |     0.0 ± 0.0 
+ ar           |  14.09 ± 0.00 |     4.6 ± 0.0 |       0.004174 ± 0 |   -45.5 ± 0.0 ||      0.0006699 ± 0 |    15.3 ± 0.0 
+ ewma         |  14.80 ± 0.00 |     2.7 ± 0.0 |        0.00288 ± 0 |    -0.4 ± 0.0 ||      0.0007879 ± 0 |     0.4 ± 0.0 
+ mlp          |   1.72 ± 0.00 |     6.0 ± 0.0 |       0.002171 ± 0 |    24.3 ± 0.0 ||      0.0009137 ± 0 |   -15.5 ± 0.0 

@@ -1,0 +1,23 @@
+{
+  "configurations": [
+    {
+      "name": "Target",
+      "includePath": ["${workspaceFolder}/eval/shared", "${workspaceFolder}/viscum", "${workspaceFolder}/eval/target"],
+      "defines": ["ENV_NAME=\"jogging_0\"", "ENV_HEADER=\"env/env_jogging_0.h\""],
+      "compileCommands": "${workspaceFolder}/build/target/target/compile_commands.json",
+      "compilerPath": "/home/thomas-debelle/ncs/toolchains/8285d8ad56/opt/zephyr-sdk/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc",
+      "intelliSenseMode": "linux-gcc-arm",
+      "cStandard": "c17"
+    },
+    {
+      "name": "Host",
+      "includePath": ["${workspaceFolder}/eval/host/prepare", "${workspaceFolder}/eval/host/downstream", "${workspaceFolder}/demo", "${workspaceFolder}/eval/host/common", "${workspaceFolder}/eval/shared", "${workspaceFolder}/viscum", "${workspaceFolder}/eval/target"],
+      "defines": ["ENV_NAME=\"jogging_0\"", "ENV_HEADER=\"env/env_jogging_0.h\""],
+      "compileCommands": ["${workspaceFolder}/build/prepare/compile_commands.json", "${workspaceFolder}/build/downstream/compile_commands.json", "${workspaceFolder}/build/demo/compile_commands.json"],
+      "compilerPath": "/usr/bin/gcc",
+      "intelliSenseMode": "linux-gcc-x64",
+      "cStandard": "c11"
+    }
+  ],
+  "version": 4
+}
